@@ -15,7 +15,10 @@
   "superseded_by": null,
   "tool_commit": "f64ced1",
   "notes": [
-   "cost rendered as $0.0000 in report.md; the cost was UNMETERED (free endpoint), not zero. Fixed in heal-yield b2b7b3b; this run is not edited, per POLICY.md."
+   "cost rendered as $0.0000 in report.md; the cost was UNMETERED (free endpoint), not zero. Fixed in heal-yield b2b7b3b; this run is not edited, per POLICY.md.",
+   "defect 1 (repair round discarded or rewrote passing tests): 22 of 26 candidates passed at round 0 against a published first-pass green of 7; 11 are `weakened-rejected` for deletion, 9 of which had passed at round 0. First-pass green, post-heal green and heal yield are affected and cannot be recomputed.",
+   "defect 3 (a repair replaced the code under test): the round-1 repair of cachetools.func sets `cachetools.func._cache`. A later round replaced the file before the flake gate. Round-1 results for that module, and the feedback built from them, came from a patched target; the effect on the final figures is not recoverable.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes, heal yield is 1 of 4, below the minimum denominator of 10, so suppressed; published 15.8% (3 of 19)."
   ]
  },
  {
@@ -33,7 +36,11 @@
   "manifest": "1.0.1",
   "superseded_by": null,
   "tool_commit": "b2b7b3b",
-  "notes": []
+  "notes": [
+   "defect 1 (repair round discarded or rewrote passing tests): 13 of 25 candidates passed at round 0 against a published first-pass green of 7; 7 are `weakened-rejected` for deletion, 2 of which had passed at round 0. First-pass green, post-heal green and heal yield are affected and cannot be recomputed.",
+   "defect 3 (a repair replaced the code under test): the round-2 repair of cachetools._cached sets `cachetools._cached._wrapper`. A later round replaced the file before the flake gate. Round-2 results for that module, and the feedback built from them, came from a patched target; the effect on the final figures is not recoverable.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes, heal yield is 5 of 12 = 41.7%; published 44.4% (8 of 18)."
+  ]
  },
  {
   "dir": "runs/2026-10-12-cachetools-4500e3d-r3",
@@ -50,7 +57,12 @@
   "manifest": "1.0.1",
   "superseded_by": null,
   "tool_commit": "5b9edd8",
-  "notes": []
+  "notes": [
+   "defect 1 (repair round discarded or rewrote passing tests): 26 of 30 candidates passed at round 0 against a published first-pass green of 9. First-pass green, post-heal green and heal yield are affected and cannot be recomputed.",
+   "defect 2 (parametrized tests read as failed): test_cachetools_func.py::test_basic_caching_decorator passed all five cases at round 0 and is recorded `failed`. heal-yield versions with the corrected reader report this run as NOT VERIFIED on that one record.",
+   "defect 3 (a repair replaced the code under test): the round-3 repair of cachetools._cached sets `cachetools._cached._wrapper` at import time, and that file reached the flake gate. 8 of the 11 `passed` candidates (7 of the 9 first-pass, 1 of the 2 healed) ran against the replacement. The gate ran all files in one process, so the replacement also reached test_cachetools_func.py: its 6 gate candidates failed all five executions and are published as `still-flaky`. First-pass green, post-heal green, heal yield, the still-flaky count and final coverage are affected and cannot be recomputed.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes, heal yield is 0 of 4 (0 of 5 before correcting defect 2), below the minimum denominator of 10, so suppressed; published 9.5% (2 of 21)."
+  ]
  },
  {
   "dir": "runs/2026-10-12-cachetools-4500e3d-r4",
@@ -67,7 +79,11 @@
   "manifest": "1.0.1",
   "superseded_by": null,
   "tool_commit": "5b9edd8",
-  "notes": []
+  "notes": [
+   "defect 1 (repair round discarded or rewrote passing tests): 21 of 29 candidates passed at round 0 against a published first-pass green of 10; 8 are `weakened-rejected` for deletion, 7 of which had passed at round 0. First-pass green, post-heal green and heal yield are affected and cannot be recomputed.",
+   "defect 3 (a repair replaced the code under test): the round-1 repair of cachetools._cached sets `cachetools._cached._wrapper`. A later round replaced the file before the flake gate. Round-1 results for that module, and the feedback built from them, came from a patched target; the effect on the final figures is not recoverable.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes, heal yield is 5 of 8, below the minimum denominator of 10, so suppressed; published 36.8% (7 of 19)."
+  ]
  },
  {
   "dir": "runs/2026-10-12-cachetools-4500e3d-r5",
@@ -85,7 +101,9 @@
   "superseded_by": null,
   "tool_commit": "5b9edd8",
   "notes": [
-   "generator-failed: the gateway returned a 502 at cachetools.keys in round 1, after 8 of 16 calls. Not headline-eligible. Left as written; r6 is its replacement. Percentages in this row are over the candidates reached and are not comparable."
+   "generator-failed: the gateway returned a 502 at cachetools.keys in round 1, after 8 of 16 calls. Not headline-eligible. Left as written; r6 is its replacement. Percentages in this row are over the candidates reached and are not comparable.",
+   "defect 1 (repair round discarded or rewrote passing tests): 1 candidate is `weakened-rejected` for deletion; it had not passed at round 0. This row was already not comparable.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes the count is 0 of 5, published 0 of 8. Suppressed either way; no published percentage changes."
   ]
  },
  {
@@ -104,7 +122,9 @@
   "superseded_by": null,
   "tool_commit": "5b9edd8",
   "notes": [
-   "replacement for r5 (a gateway fault, not a result)."
+   "replacement for r5 (a gateway fault, not a result).",
+   "defect 1 (repair round discarded or rewrote passing tests): 16 of 27 candidates passed at round 0 against a published first-pass green of 10; 4 are `weakened-rejected` for deletion, none of which had passed at round 0. First-pass green, post-heal green and heal yield are affected and cannot be recomputed.",
+   "defect 4 (heal-yield denominator counted some round-0 passes as failures): restated from stored round-0 outcomes, heal yield is 6 of 11 = 54.5%; published 52.9% (9 of 17)."
   ]
  }
 ]
